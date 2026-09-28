@@ -1,3 +1,3 @@
-# Atlas Platform
+# Atlas Platform Knowledge Base
 
-Microsoft-native EAM & CMMS Platform.
+Complete enterprise blueprint repository for Atlas.

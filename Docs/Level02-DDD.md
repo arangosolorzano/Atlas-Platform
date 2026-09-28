@@ -1,3 +1,3 @@
 # Level 02 - DDD Level 1
 
-Paste the DDD content here.
+Bounded contexts: Foundation, Assets, Maintenance, Inventory, Procurement, Compliance, Finance, Analytics and Platform.
