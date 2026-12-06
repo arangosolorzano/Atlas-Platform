@@ -1,0 +1,11 @@
+name = "atlas-inventory-api"
+main = "index.js"
+compatibility_date = "2026-07-24"
+
+[vars]
+# Google Sheet that stores the inventory (the ID from its URL) and the tab name.
+SPREADSHEET_ID = ""
+SHEET_NAME = "App Data"
+
+# Secrets (set with `npx wrangler secret put <NAME>`):
+#   GOOGLE_CLIENT_EMAIL, GOOGLE_PRIVATE_KEY, APP_USERNAME, APP_PASSWORD, AUTH_SECRET

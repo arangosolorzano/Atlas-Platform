@@ -1,13 +1,16 @@
 # Atlas Context
 
 ## Product
-Atlas is a Microsoft-native EAM/CMMS platform.
+Atlas is a CMMS platform for small and medium-sized businesses, sector-agnostic.
 
 ## Core Domains
-Assets, Work Orders, PM, Inventory, Procurement, Contractors, Compliance, Audit, Analytics and Mobile.
+Inspections, Work Orders, Requests, Assets, Preventive Maintenance, Analytics, Mobile.
+Later: Inventory, Contractors, Procurement, Compliance.
 
 ## Stack
-Frontend: Next.js
-Backend: .NET 9
-Database: PostgreSQL
-Cloud: Azure
+Frontend: React + Vite (PWA)
+Backend: Cloudflare Workers
+Database: Google Sheets (v0) → SQL with multi-tenant support (Phase 1)
+Cloud: Cloudflare
+
+See Docs/Roadmap-SMB.md.
