@@ -31,7 +31,7 @@ export function isAuthenticated() {
 }
 
 export async function login(username, password) {
-  if (!API_BASE) throw new Error('VITE_API_BASE no está configurado');
+  if (!API_BASE) throw new Error('VITE_API_BASE is not configured');
   const response = await fetch(`${API_BASE}/?action=login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -39,7 +39,7 @@ export async function login(username, password) {
   });
   const data = await response.json().catch(() => ({}));
   if (!response.ok || !data.ok || !data.token) {
-    throw new Error(data.error || 'No se pudo iniciar sesión');
+    throw new Error(data.error || 'Could not sign in');
   }
   setToken(data.token);
   return data.token;

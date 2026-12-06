@@ -20,7 +20,7 @@ useEffect(()=>{apiGetRooms().then(d=>{if(d&&d.rooms&&d.rooms.length>0){setRooms(
  const navigate=n=>{setView(n);setMenu(false)};
  const openRoom=r=>{setSelected(r);setFromView(view);navigate('Room Inspection')};
  const nav=[['Dashboard',LayoutDashboard],['Areas',Building2],['Room Search',Search],['Maintenance',Wrench],['Reports',FileText],['Settings',Settings]];
- return <div className="app"><aside className={menu?'open':''}><div className="brand"><div><span>{(ORG_NAME||APP_NAME).toUpperCase()}</span><span>{APP_TAGLINE}</span></div></div><nav>{nav.map(([n,I])=><button key={n} className={view===n?'active':''} onClick={()=>navigate(n)}><I size={19}/><span>{n}</span></button>)}</nav><button className="logout-btn" onClick={authLogout}><LogOut size={19}/><span>Cerrar sesión</span></button></aside><main><header><button className="mobile-menu" onClick={()=>setMenu(!menu)}><Menu/></button><div><h1>{view}</h1><p>Room inspections, defects and inventory</p></div><button className={`sync ${sync.state}`} onClick={syncNow}>{sync.state==='online'?<Wifi size={17}/>:sync.state==='offline'?<WifiOff size={17}/>:<RefreshCw size={17}/>}<span>{sync.message}</span></button></header>
+ return <div className="app"><aside className={menu?'open':''}><div className="brand"><div><span>{(ORG_NAME||APP_NAME).toUpperCase()}</span><span>{APP_TAGLINE}</span></div></div><nav>{nav.map(([n,I])=><button key={n} className={view===n?'active':''} onClick={()=>navigate(n)}><I size={19}/><span>{n}</span></button>)}</nav><button className="logout-btn" onClick={authLogout}><LogOut size={19}/><span>Sign out</span></button></aside><main><header><button className="mobile-menu" onClick={()=>setMenu(!menu)}><Menu/></button><div><h1>{view}</h1><p>Room inspections, defects and inventory</p></div><button className={`sync ${sync.state}`} onClick={syncNow}>{sync.state==='online'?<Wifi size={17}/>:sync.state==='offline'?<WifiOff size={17}/>:<RefreshCw size={17}/>}<span>{sync.message}</span></button></header>
  {view==='Dashboard'&&<Dashboard metrics={metrics} rooms={rooms} openArea={a=>{setArea(a);navigate('Areas')}} openRoom={openRoom}/>}
  {view==='Areas'&&<Areas rooms={rooms} area={area} setArea={setArea} open={openRoom}/>}
  {view==='Room Inspection'&&selected&&<RoomForm room={selected} onBack={()=>navigate(fromView)} onSave={saveRoom}/>}
@@ -62,12 +62,12 @@ function csv(filename,rows){if(!rows.length)return;const keys=[...new Set(rows.f
 function download(filename,content,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([content],{type}));a.download=filename;a.click();URL.revokeObjectURL(a.href)}
 function Login({onSuccess}){
  const[username,setUsername]=useState('');const[password,setPassword]=useState('');const[error,setError]=useState('');const[busy,setBusy]=useState(false);
- async function submit(e){e.preventDefault();setBusy(true);setError('');try{await authLogin(username.trim(),password);onSuccess()}catch(err){setError(err.message||'No se pudo iniciar sesión')}finally{setBusy(false)}}
+ async function submit(e){e.preventDefault();setBusy(true);setError('');try{await authLogin(username.trim(),password);onSuccess()}catch(err){setError(err.message||'Could not sign in')}finally{setBusy(false)}}
  return <div className="login-screen"><form className="login-card" onSubmit={submit}><div className="login-brand"><span>{(ORG_NAME||APP_NAME).toUpperCase()}</span><span>{APP_TAGLINE}</span></div>
-  <label className="field"><span>Usuario</span><input type="email" autoComplete="username" value={username} onChange={e=>setUsername(e.target.value)} required autoFocus/></label>
-  <label className="field"><span>Contraseña</span><input type="password" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} required/></label>
+  <label className="field"><span>Username</span><input type="email" autoComplete="username" value={username} onChange={e=>setUsername(e.target.value)} required autoFocus/></label>
+  <label className="field"><span>Password</span><input type="password" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} required/></label>
   {error&&<p className="login-error">{error}</p>}
-  <button className="primary" type="submit" disabled={busy}>{busy?'Ingresando…':'Ingresar'}</button></form></div>;
+  <button className="primary" type="submit" disabled={busy}>{busy?'Signing in…':'Sign in'}</button></form></div>;
 }
 function Root(){const[authed,setAuthed]=useState(isAuthenticated());return authed?<App/>:<Login onSuccess={()=>setAuthed(true)}/>;}
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));

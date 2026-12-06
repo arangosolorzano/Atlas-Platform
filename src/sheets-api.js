@@ -15,7 +15,7 @@ function handleAuthFailure() {
 async function readResponse(response) {
   if (response.status === 401) {
     handleAuthFailure();
-    throw new Error('Sesión expirada');
+    throw new Error('Session expired');
   }
   if (!response.ok) throw new Error(`HTTP ${response.status}`);
   const data = await response.json();

@@ -1,49 +1,49 @@
 # Atlas Platform
 
-Atlas es una plataforma CMMS (gestión de mantenimiento) **para pequeñas y medianas empresas** de cualquier sector: oficinas, educación, hotelería, comercio, propiedades comerciales y plantas pequeñas.
+Atlas is a CMMS (maintenance management) platform **for small and medium-sized businesses** in any sector: offices, education, hospitality, retail, commercial property and small plants.
 
-Centraliza inspecciones, mantenimiento, activos y reportes en una app web móvil que se instala como aplicación (PWA).
+It brings inspections, maintenance, assets and reporting together in a mobile web app that installs like a native app (PWA).
 
-## Visión
+## Vision
 
-Ser el CMMS más simple y accesible para pymes: rápido de implementar, barato de operar y fácil de usar desde el celular.
+To be the simplest, most accessible CMMS for SMBs: quick to roll out, cheap to run and easy to use from a phone.
 
-## Misión
+## Mission
 
-Simplificar el mantenimiento y la operación de instalaciones conectando personas, espacios, activos y decisiones.
+Simplify maintenance and facility operations by connecting people, spaces, assets and decisions.
 
-## Estado actual: v0 (funcionando)
+## Current state: v0 (working)
 
-- **Inspecciones por espacio:** tipo de espacio y chequeos configurables (puertas, paredes, pisos, ventanas, iluminación, climatización, plomería, mobiliario, seguridad, limpieza), cada uno *Pass / Maintenance / N/A*.
-- **Estado automático** por espacio (*Pending, In Progress, Complete, Maintenance*) y prioridad (*Low → Urgent*).
-- **Dashboard**, vista por **áreas** (cuadrícula o plano), **búsqueda**, lista de **mantenimiento**, **reportes CSV** y **respaldo JSON**.
-- **Login** con sesión de 30 minutos.
+- **Space inspections:** space type and configurable checks (doors, walls, flooring, windows, lighting, HVAC, plumbing, furniture, safety equipment, cleanliness), each *Pass / Maintenance / N/A*.
+- **Automatic status** per space (*Pending, In Progress, Complete, Maintenance*) and priority (*Low → Urgent*).
+- **Dashboard**, **areas** view (grid or floor plan), **search**, **maintenance** list, **CSV reports** and **JSON backup**.
+- **Sign-in** with a 30-minute sliding session.
 
 ## Roadmap
 
-El plan completo está en [Docs/Roadmap-SMB.md](Docs/Roadmap-SMB.md).
+The full plan is in [Docs/Roadmap-SMB.md](Docs/Roadmap-SMB.md).
 
-| Fase | Contenido |
+| Phase | Scope |
 |---|---|
-| 1. Base SaaS | Base de datos SQL con soporte para varios clientes, usuarios y roles, modo offline |
-| 2. CMMS mínimo vendible | Órdenes de trabajo, portal de solicitudes, registro de activos, mantenimiento preventivo |
-| 3. Diferenciación | Notificaciones, KPIs (MTTR, % preventivo), QR, plantillas por industria |
-| 4. Expansión | Inventario, contratistas, compras, cumplimiento |
+| 1. SaaS foundation | SQL database with multi-customer support, users and roles, offline mode |
+| 2. Minimum sellable CMMS | Work orders, request portal, asset register, preventive maintenance |
+| 3. Differentiation | Notifications, KPIs (MTTR, % preventive), QR codes, industry templates |
+| 4. Expansion | Inventory, contractors, procurement, compliance |
 
-> Los documentos en `Docs/Level*.md` son el esqueleto de la visión enterprise original (.NET/Azure/Flutter). Se conservan como referencia de dominios; el stack vigente es el de abajo.
+> The `Docs/Level*.md` files are the outline of the original enterprise vision (.NET/Azure/Flutter). They are kept as a reference for the product domains; the current stack is described below.
 
-## Estructura del repositorio
+## Repository structure
 
 ```text
-src/          App web (React + Vite)
-shared/       Esquema común frontend/API
+src/          Web app (React + Vite)
+shared/       Schema shared by the frontend and the API
 worker/       API (Cloudflare Worker)
-public/       Íconos, manifest, service worker
-Docs/         Roadmap y documentos de producto
+public/       Icons, manifest, service worker
+Docs/         Roadmap and product documents
 Architecture/ Database/ Financials/ Product/ Roadmaps/ Wireframes/
 ```
 
-## 🏗️ Arquitectura
+## 🏗️ Architecture
 
 ```
 App (React 18 + Vite, Cloudflare Pages)
@@ -51,52 +51,52 @@ App (React 18 + Vite, Cloudflare Pages)
 Cloudflare Worker (worker/)  ── service account ──►  Google Sheets
 ```
 
-| Ruta | Contenido |
+| Path | Contents |
 |---|---|
-| `shared/schema.js` | **Esquema único**: campos, chequeos, columnas de la hoja y cálculo de estado. Lo usan el frontend y el Worker. |
-| `src/data/rooms.js` | Áreas y espacios del sitio (datos de ejemplo). |
-| `src/config.js` | Nombre de la app, organización y URL del API (desde `.env`). |
-| `src/main.jsx` | Interfaz. |
-| `src/auth.js`, `src/sheets-api.js` | Login y llamadas al Worker. |
+| `shared/schema.js` | **Single schema**: fields, checks, sheet columns and status logic. Used by both the frontend and the Worker. |
+| `src/data/rooms.js` | Site areas and spaces (sample data). |
+| `src/config.js` | App name, organisation name and API URL (from `.env`). |
+| `src/main.jsx` | User interface. |
+| `src/auth.js`, `src/sheets-api.js` | Sign-in and calls to the Worker. |
 | `worker/index.js` | API: login, `getRooms`, `saveRoom`, `saveRooms`. |
 
-## 🧩 Adaptar a tu caso
+## 🧩 Customising
 
-1. **Chequeos y opciones:** edita `SPACE_TYPES`, `CHECK_FIELDS` y `PRIORITY_OPTIONS` en `shared/schema.js`. Las columnas de la hoja se generan desde ahí.
-2. **Áreas y espacios:** edita `AREAS` en `src/data/rooms.js`.
-3. **Planos (opcional):** coloca la imagen en `public/floorplans/` y agrega al área `map: '/floorplans/x.png'` y `coords: { A101: { x: 40, y: 20 } }` (porcentajes sobre la imagen).
-4. **Marca:** `VITE_APP_NAME` y `VITE_ORG_NAME` en `.env`.
+1. **Checks and options:** edit `SPACE_TYPES`, `CHECK_FIELDS` and `PRIORITY_OPTIONS` in `shared/schema.js`. The sheet columns are generated from there.
+2. **Areas and spaces:** edit `AREAS` in `src/data/rooms.js`.
+3. **Floor plans (optional):** put the image in `public/floorplans/` and add `map: '/floorplans/x.png'` and `coords: { A101: { x: 40, y: 20 } }` (percentages of the image) to the area.
+4. **Branding:** `VITE_APP_NAME` and `VITE_ORG_NAME` in `.env`.
 
-> Si cambias las columnas del esquema, usa una pestaña nueva/vacía de la hoja o restaura un respaldo (Settings → Import backup), que reescribe la pestaña completa.
+> If you change the schema columns, use a new/empty sheet tab or restore a backup (Settings → Import backup), which rewrites the whole tab.
 
-## 🚀 Puesta en marcha
+## 🚀 Getting started
 
 ### 1. Google Sheets
-- Crea una hoja de cálculo y una *service account* en Google Cloud con la API de Sheets habilitada.
-- Comparte la hoja con el email de la service account (permiso de editor).
+- Create a spreadsheet and a Google Cloud *service account* with the Sheets API enabled.
+- Share the spreadsheet with the service account's email (editor access).
 
 ### 2. Worker (API)
 ```bash
 cd worker
-# en wrangler.toml: SPREADSHEET_ID = "<id de la hoja>" y SHEET_NAME
+# in wrangler.toml: SPREADSHEET_ID = "<spreadsheet id>" and SHEET_NAME
 npx wrangler secret put GOOGLE_CLIENT_EMAIL
 npx wrangler secret put GOOGLE_PRIVATE_KEY
 npx wrangler secret put APP_USERNAME
 npx wrangler secret put APP_PASSWORD
-npx wrangler secret put AUTH_SECRET      # cadena aleatoria larga
+npx wrangler secret put AUTH_SECRET      # long random string
 npx wrangler deploy
 ```
 
 ### 3. Frontend
 ```bash
 npm install
-cp .env.example .env      # pon VITE_API_BASE = URL del Worker
-npm run dev               # desarrollo en http://localhost:5173
-npm run deploy:cloudflare # build + deploy a Cloudflare Pages
+cp .env.example .env      # set VITE_API_BASE to the Worker URL
+npm run dev               # development at http://localhost:5173
+npm run deploy:cloudflare # build + deploy to Cloudflare Pages
 ```
-Si despliegas desde GitHub con Cloudflare Pages, define `VITE_API_BASE` (y opcionalmente `VITE_APP_NAME`, `VITE_ORG_NAME`) en las variables de entorno del proyecto de Pages.
+If you deploy from GitHub with Cloudflare Pages, set `VITE_API_BASE` (and optionally `VITE_APP_NAME`, `VITE_ORG_NAME`) in the Pages project's environment variables.
 
-## 📊 Estructura de un registro
+## 📊 Record structure
 
 ```json
 {
@@ -118,6 +118,6 @@ Si despliegas desde GitHub con Cloudflare Pages, define `VITE_API_BASE` (y opcio
 }
 ```
 
-## 📱 Uso en móvil
+## 📱 Mobile
 
-Abre la app en el navegador del teléfono y usa "Agregar a pantalla de inicio" para instalarla como app.
+Open the app in your phone's browser and use "Add to Home Screen" to install it as an app.

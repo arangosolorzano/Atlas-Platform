@@ -30,7 +30,7 @@ export default {
         const body = await request.json().catch(() => ({}));
         const okUser = safeEqual(String(body.username || ''), env.APP_USERNAME || '\0');
         const okPass = safeEqual(String(body.password || ''), env.APP_PASSWORD || '\0');
-        if (!okUser || !okPass) throw new AuthError('Usuario o contraseña incorrectos');
+        if (!okUser || !okPass) throw new AuthError('Incorrect username or password');
         const token = await signToken(env, env.APP_USERNAME);
         return new Response(JSON.stringify({ ok: true, token }), { headers });
       }
@@ -110,27 +110,27 @@ async function signToken(env, username) {
 async function verifyToken(request, env) {
   const auth = request.headers.get('Authorization') || '';
   const token = auth.startsWith('Bearer ') ? auth.slice(7) : '';
-  if (!token) throw new AuthError('No autenticado');
+  if (!token) throw new AuthError('Not authenticated');
 
   const [payloadB64, sigB64] = token.split('.');
-  if (!payloadB64 || !sigB64) throw new AuthError('Token inválido');
+  if (!payloadB64 || !sigB64) throw new AuthError('Invalid token');
 
   const key = await hmacKey(env.AUTH_SECRET);
   let valid = false;
   try {
     valid = await crypto.subtle.verify('HMAC', key, b64urlToBytes(sigB64), authEnc.encode(payloadB64));
   } catch {
-    throw new AuthError('Token inválido');
+    throw new AuthError('Invalid token');
   }
-  if (!valid) throw new AuthError('Token inválido');
+  if (!valid) throw new AuthError('Invalid token');
 
   let payload;
   try {
     payload = JSON.parse(new TextDecoder().decode(b64urlToBytes(payloadB64)));
   } catch {
-    throw new AuthError('Token inválido');
+    throw new AuthError('Invalid token');
   }
-  if (!payload.exp || payload.exp * 1000 < Date.now()) throw new AuthError('Sesión expirada');
+  if (!payload.exp || payload.exp * 1000 < Date.now()) throw new AuthError('Session expired');
   return payload.u;
 }
 

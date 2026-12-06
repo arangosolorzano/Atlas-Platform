@@ -1,60 +1,60 @@
-# Roadmap: Atlas CMMS para pymes
+# Roadmap: Atlas CMMS for SMBs
 
-## Decisión
+## Decision
 
-Atlas se construye sobre la **app que ya funciona** (inspección de espacios, en este repo) y no sobre el stack enterprise descrito en la visión original (.NET 9 + GraphQL + Azure Service Bus/Redis + Flutter).
+Atlas is built on top of the **working app** in this repository (space inspections), not on the enterprise stack described in the original vision (.NET 9 + GraphQL + Azure Service Bus/Redis + Flutter).
 
-| | Visión original | Dirección actual |
+| | Original vision | Current direction |
 |---|---|---|
-| Mercado | Enterprise, Aged Care / Healthcare, "Microsoft-native" | Pymes de cualquier sector: oficinas, educación, hotelería, comercio, propiedades, plantas pequeñas |
-| Stack | Next.js + .NET 9 + Postgres + Azure + Flutter | React + Vite (PWA) + Cloudflare Workers + base de datos SQL |
-| Costo de infraestructura | Alto desde el día 1 | Casi cero hasta tener clientes |
-| Equipo necesario | Varios perfiles (backend .NET, frontend, móvil, DevOps) | 1–2 personas |
+| Market | Enterprise, Aged Care / Healthcare, "Microsoft-native" | Small and medium-sized businesses in any sector: offices, education, hospitality, retail, property, small plants |
+| Stack | Next.js + .NET 9 + Postgres + Azure + Flutter | React + Vite (PWA) + Cloudflare Workers + SQL database |
+| Infrastructure cost | High from day one | Near zero until there are paying customers |
+| Team required | Several roles (.NET backend, frontend, mobile, DevOps) | 1–2 people |
 
-Los dominios de la visión original (activos, OT, preventivo, inventario, compras, contratistas, cumplimiento, analítica) **se mantienen como roadmap de producto**. Lo que cambia es el orden y el stack.
+The domains from the original vision (assets, work orders, preventive maintenance, inventory, procurement, contractors, compliance, analytics) **remain the product roadmap**. What changes is the order and the stack.
 
-## Estado actual (v0)
+## Current state (v0)
 
-- Inspecciones por espacio con lista de chequeos configurable (`shared/schema.js`)
-- Estados automáticos (Pending / In Progress / Complete / Maintenance) y prioridad
-- Dashboard, áreas, búsqueda, lista de mantenimiento, reportes CSV, respaldo JSON
-- Login con un usuario compartido; datos en Google Sheets
+- Space inspections with a configurable checklist (`shared/schema.js`)
+- Automatic status (Pending / In Progress / Complete / Maintenance) and priority
+- Dashboard, areas, search, maintenance list, CSV reports, JSON backup
+- Single shared login; data stored in Google Sheets
 
-**Limitaciones conocidas:**
-- Google Sheets no sirve como base de datos de un SaaS: no aísla clientes y tiene cuotas.
-- No hay roles ni varios usuarios.
-- Si un guardado falla, la app igual muestra "Synced".
-- No hay copia offline real.
+**Known limitations:**
+- Google Sheets is not a database for a SaaS: no customer isolation, and it has quotas.
+- No roles or multiple users.
+- A failed save still shows "Synced".
+- No real offline copy.
 
-## Fases
+## Phases
 
-### Fase 1: Base SaaS (prerrequisito para vender)
-1. Pasar de Google Sheets a una base SQL con soporte para varios clientes (Cloudflare D1 o Postgres/Supabase). Cada registro lleva `tenant_id`.
-2. Cuentas de empresa, usuarios y roles: **Admin**, **Técnico**, **Solicitante**.
-3. Corregir el falso "Synced" y agregar cola offline (IndexedDB) para guardar sin conexión.
+### Phase 1: SaaS foundation (required before selling)
+1. Move from Google Sheets to a SQL database that supports multiple customers (Cloudflare D1 or Postgres/Supabase). Every record carries a `tenant_id`.
+2. Company accounts, users and roles: **Admin**, **Technician**, **Requester**.
+3. Fix the false "Synced" status and add an offline queue (IndexedDB) so work can be saved without a connection.
 
-### Fase 2: CMMS mínimo vendible
-4. **Órdenes de trabajo:** crear, asignar, estados (Abierta → En curso → En espera → Cerrada), prioridad, fecha límite, fotos y comentarios. Una inspección con fallas genera una OT automáticamente.
-5. **Portal de solicitudes:** cualquier empleado reporta una falla (formulario simple o QR por espacio).
-6. **Registro de activos:** activo ligado a un espacio, con categoría, marca/modelo, n.º de serie, fecha de compra, garantía, documentos e historial de OT.
-7. **Mantenimiento preventivo:** planes por calendario (cada N días/semanas/meses) que generan OT solas, más una vista de calendario.
+### Phase 2: Minimum sellable CMMS
+4. **Work orders:** create, assign, statuses (Open → In Progress → On Hold → Closed), priority, due date, photos and comments. An inspection with failed checks creates a work order automatically.
+5. **Request portal:** any employee can report a fault (simple form or a QR code per space).
+6. **Asset register:** assets linked to a space, with category, make/model, serial number, purchase date, warranty, documents and work order history.
+7. **Preventive maintenance:** calendar-based plans (every N days/weeks/months) that create work orders automatically, plus a calendar view.
 
-> Con la Fase 2 terminada, Atlas compite como CMMS para pymes.
+> Once Phase 2 is done, Atlas competes as a CMMS for SMBs.
 
-### Fase 3: Diferenciación
-8. Notificaciones por email/WhatsApp (OT asignada, vencida, completada).
-9. KPIs: OT abiertas/vencidas, MTTR, % de preventivo cumplido, costo por activo.
-10. Códigos QR en activos y espacios para abrir su historial desde el móvil.
-11. Plantillas de chequeo por industria (oficinas, hotel, colegio, retail).
+### Phase 3: Differentiation
+8. Email/WhatsApp notifications (work order assigned, overdue, completed).
+9. KPIs: open/overdue work orders, MTTR, % of preventive maintenance completed, cost per asset.
+10. QR codes on assets and spaces to open their history from a phone.
+11. Industry checklist templates (offices, hotels, schools, retail).
 
-### Fase 4: Expansión (cuando los clientes lo pidan)
-12. Inventario de repuestos (stock, consumo en OT, mínimos).
-13. Contratistas (OT externas, cotizaciones, desempeño).
-14. Compras (requisiciones, órdenes de compra).
-15. Cumplimiento (incidentes, CAPA, registro de riesgos).
+### Phase 4: Expansion (when customers ask for it)
+12. Spare parts inventory (stock, consumption on work orders, minimum levels).
+13. Contractors (external work orders, quotes, performance).
+14. Procurement (requisitions, purchase orders).
+15. Compliance (incidents, CAPA, risk register).
 
-## Modelo comercial sugerido
+## Suggested business model
 
-- Precio por usuario técnico/admin al mes; los solicitantes son gratis.
-- Plan gratuito o de prueba con límite de activos/espacios.
-- Onboarding guiado: importar espacios y activos desde Excel/CSV.
+- Monthly price per technician/admin user; requesters are free.
+- Free or trial plan limited by number of assets/spaces.
+- Guided onboarding: import spaces and assets from Excel/CSV.
